@@ -18,7 +18,7 @@ The folders `class 5`, `class 8`, … `class 12`, `class6 q`, `class7 q` hold th
 ## How an exam works
 
 1. The student enters name, phone, roll number, **diocese** and **school code**. The code must belong to the selected diocese, as set in `DIOCESE_CODES` inside each class page:
-   - **Kottayam Diocese** — `VALID_CODES` (38 codes)
+   - **Kottayam Diocese** — `VALID_CODES` (39 codes)
    - **Thrissur Diocese** — `THRISSUR_CODES` (`260310`, `123456`)
 2. A random set of questions is drawn from the class's question bank and the timer starts (e.g. 25 minutes for Class V, 30 minutes for Class X).
 3. Each question can be switched between English and Malayalam with the translate button.
