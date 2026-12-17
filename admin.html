@@ -512,6 +512,16 @@
   .fb-stars .off{ color:var(--border); }
   .fb-message{ max-width:460px; white-space:pre-wrap; word-break:break-word; line-height:1.45; }
 
+  /* Annual retest results */
+  .retest-section{ margin-top:30px; padding-top:22px; border-top:2px dashed var(--border); }
+  .retest-section .feedback-head h2{ display:flex; align-items:center; gap:10px; }
+  .retest-tag{ font-family:'Source Sans 3', sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--bad-bg); color:var(--bad); }
+  .retest-cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:16px; }
+  #retestTable .badge{ white-space:nowrap; }
+  .retest-marks{ font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .retest-marks small{ color:var(--muted); font-weight:600; }
+
   /* Modals */
   .modal-overlay{
     display:none;
@@ -727,14 +737,6 @@
         <option value="Class 10">Class 10</option>
         <option value="Class 11">Class 11</option>
         <option value="Class 12">Class 12</option>
-        <optgroup label="Annual Retest">
-          <option value="RETEST">All Retests</option>
-          <option value="Class 5 Retest">Class 5 Retest</option>
-          <option value="Class 6 Retest">Class 6 Retest</option>
-          <option value="Class 7 Retest">Class 7 Retest</option>
-          <option value="Class 8 Retest">Class 8 Retest</option>
-          <option value="Class 9 Retest">Class 9 Retest</option>
-        </optgroup>
       </select>
     </div>
     <div class="filter-group">
@@ -817,6 +819,96 @@
       <h3 style="margin:0 0 6px; font-family:'Cormorant Garamond', serif; font-size:1.4rem;">No Student Attempts Recorded Yet</h3>
       <p style="margin:0 0 16px; font-size:.88rem;">Once students complete an exam for any class (Classes 5 to 12), their marks, score percentage, and credentials will appear here automatically.</p>
       <button type="button" class="btn btn-outline" onclick="addSampleData()">Add Sample Attempts</button>
+    </div>
+  </div>
+
+  <!-- Annual Retest Results -->
+  <div class="retest-section" id="retestSection">
+    <div class="feedback-head">
+      <div>
+        <h2>📝 Annual Retest Results <span class="retest-tag">Classes V – IX</span></h2>
+        <span class="feedback-summary" id="retestSummary">No retest attempts yet</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="openPinModal()">
+          <span>🔐</span> <span>Retest PIN</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="exportRetestCSV()">
+          <span>📥</span> <span>Export Retest CSV</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="retest-cards" id="retestCards"></div>
+
+    <div class="filter-panel">
+      <div class="filter-group" style="grid-column: span 2;">
+        <label for="rtSearch">Search Retest Candidates</label>
+        <input type="text" id="rtSearch" placeholder="Search by name, phone, code or diocese...">
+      </div>
+      <div class="filter-group">
+        <label for="rtClass">Class</label>
+        <select id="rtClass">
+          <option value="">All Classes (V – IX)</option>
+          <option value="5">Class V</option>
+          <option value="6">Class VI</option>
+          <option value="7">Class VII</option>
+          <option value="8">Class VIII</option>
+          <option value="9">Class IX</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="rtStatus">Result</label>
+        <select id="rtStatus">
+          <option value="">All Results</option>
+          <option value="PASS">Passed</option>
+          <option value="FAIL">Failed</option>
+          <option value="IN PROGRESS">In Progress</option>
+          <option value="ABORTED">Aborted</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="rtSort">Sort By</label>
+        <select id="rtSort">
+          <option value="date_desc">Date (Newest First)</option>
+          <option value="date_asc">Date (Oldest First)</option>
+          <option value="marks_desc">Marks (Highest First)</option>
+          <option value="marks_asc">Marks (Lowest First)</option>
+          <option value="name_asc">Student Name (A–Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header-meta">
+        <span id="retestCount" style="font-weight:700;">Showing 0 retest attempts</span>
+        <span>25 questions · 3 marks each · out of 75 · pass mark 50%</span>
+      </div>
+      <div class="table-responsive">
+        <table id="retestTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date &amp; Time</th>
+              <th>Class</th>
+              <th>Student Name</th>
+              <th>Phone Number</th>
+              <th>School Code</th>
+              <th>Diocese</th>
+              <th>Marks</th>
+              <th>Correct</th>
+              <th>Result</th>
+              <th>Time Taken</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="retestTbody"></tbody>
+        </table>
+      </div>
+      <div id="retestEmpty" class="empty-state">
+        <span class="empty-icon">📝</span>
+        <p style="margin:0; font-size:.88rem;">Retest attempts from the Annual Retest Exam page will appear here.</p>
+      </div>
     </div>
   </div>
 
@@ -1146,7 +1238,10 @@ function doGet(e) {
   };
 
   // Data Loading & Filtering
-  var attemptsData = [];
+  var attemptsData = [];   // practice exams (Classes 5-12)
+  var retestData = [];     // annual retest (retest.html)
+
+  function isRetest(a){ return a.examType === 'RETEST' || /Retest$/.test(a.className || ''); }
 
   function getAttempts(){
     try {
@@ -1168,9 +1263,12 @@ function doGet(e) {
   }
 
   function loadAttempts(){
-    attemptsData = getAttempts();
+    var all = getAttempts();
+    attemptsData = all.filter(function(a){ return !isRetest(a); });
+    retestData = all.filter(isRetest);
     renderStats();
     renderTable();
+    renderRetest();
     renderFeedback();
   }
 
@@ -1334,6 +1432,141 @@ function doGet(e) {
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
 
+  // ---- Annual retest results ----
+  var RT_ROMAN = { 5:'V', 6:'VI', 7:'VII', 8:'VIII', 9:'IX' };
+  function rtClassNum(a){ var m = String(a.className || '').match(/\d+/); return m ? Number(m[0]) : 0; }
+  function rtStatus(a){ return String(a.status || '').toUpperCase(); }
+  function rtDone(a){ var s = rtStatus(a); return s === 'PASS' || s === 'FAIL'; }
+  function rtCorrect(a){ return a.correctAnswers != null ? a.correctAnswers : Math.round((a.score || 0) / 3); }
+
+  function getFilteredRetests(){
+    var q = document.getElementById('rtSearch').value.trim().toLowerCase();
+    var c = document.getElementById('rtClass').value;
+    var st = document.getElementById('rtStatus').value;
+    var sort = document.getElementById('rtSort').value;
+    var list = retestData.filter(function(a){
+      if (c && String(rtClassNum(a)) !== c) return false;
+      if (st && rtStatus(a) !== st) return false;
+      if (q && [a.studentName, a.studentPhone, a.schoolCode, a.diocese, a.className].join(' ').toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    list.sort(function(a, b){
+      if (sort === 'date_asc') return String(a.timestamp || '').localeCompare(String(b.timestamp || ''));
+      if (sort === 'marks_desc') return (b.score || 0) - (a.score || 0);
+      if (sort === 'marks_asc') return (a.score || 0) - (b.score || 0);
+      if (sort === 'name_asc') return String(a.studentName || '').localeCompare(String(b.studentName || ''));
+      return String(b.timestamp || '').localeCompare(String(a.timestamp || ''));
+    });
+    return list;
+  }
+
+  function renderRetest(){
+    var done = retestData.filter(rtDone);
+    var passed = done.filter(function(a){ return rtStatus(a) === 'PASS'; }).length;
+    var active = retestData.filter(function(a){ return rtStatus(a) === 'IN PROGRESS'; }).length;
+    var avg = done.length ? done.reduce(function(s, a){ return s + (a.score || 0); }, 0) / done.length : 0;
+    document.getElementById('retestSummary').textContent = retestData.length
+      ? retestData.length + ' attempt' + (retestData.length === 1 ? '' : 's') + ' · ' + done.length + ' completed · ' +
+        passed + ' passed · ' + (done.length - passed) + ' failed' + (active ? ' · ' + active + ' in progress' : '') +
+        (done.length ? ' · average ' + avg.toFixed(1) + ' / 75' : '')
+      : 'No retest attempts yet';
+
+    // One card per class; clicking a card filters the table
+    var activeClass = document.getElementById('rtClass').value;
+    var cards = document.getElementById('retestCards');
+    cards.innerHTML = '';
+    [5, 6, 7, 8, 9].forEach(function(n){
+      var rows = retestData.filter(function(a){ return rtClassNum(a) === n; });
+      var fin = rows.filter(rtDone);
+      var p = fin.filter(function(a){ return rtStatus(a) === 'PASS'; }).length;
+      var cAvg = fin.length ? Math.round(fin.reduce(function(s, a){ return s + (a.score || 0); }, 0) / fin.length) : 0;
+      var card = document.createElement('div');
+      card.className = 'class-pill-card' + (activeClass === String(n) ? ' active' : '');
+      card.title = 'Show only Class ' + RT_ROMAN[n] + ' retests';
+      card.innerHTML =
+        '<div class="class-pill-name"><span>Class ' + RT_ROMAN[n] + '</span>' +
+          '<span class="badge ' + getClassBadgeClass('Class ' + n) + '" style="font-size:.68rem; padding:1px 6px;">' + rows.length + '</span></div>' +
+        '<div class="class-pill-count">' + (fin.length ? cAvg + ' / 75' : '-') + '</div>' +
+        '<div class="class-pill-sub">' + (fin.length ? p + ' passed · ' + (fin.length - p) + ' failed' : 'No completed retests') + '</div>';
+      card.addEventListener('click', function(){
+        var sel = document.getElementById('rtClass');
+        sel.value = sel.value === String(n) ? '' : String(n);
+        renderRetest();
+      });
+      cards.appendChild(card);
+    });
+
+    var list = getFilteredRetests();
+    var tbody = document.getElementById('retestTbody');
+    document.getElementById('retestCount').textContent = 'Showing ' + list.length + ' of ' + retestData.length + ' retest attempts';
+    document.getElementById('retestTable').style.display = list.length ? '' : 'none';
+    document.getElementById('retestEmpty').style.display = list.length ? 'none' : 'block';
+    tbody.innerHTML = list.map(function(a, i){
+      var s = rtStatus(a), n = rtClassNum(a), pct = a.percentage || 0, marksHtml, resultHtml;
+      if (s === 'IN PROGRESS' || s === 'STARTED'){
+        marksHtml = '<span style="color:var(--warn); font-weight:700;">In progress</span>';
+        resultHtml = '<span class="badge badge-inprogress">⏳ In Progress</span>';
+      } else if (s === 'ABORTED'){
+        marksHtml = '<span style="color:var(--muted);">—</span>';
+        resultHtml = '<span class="badge badge-aborted">⚠️ Aborted</span>';
+      } else {
+        marksHtml = '<div class="retest-marks">' + (a.score || 0) + ' <small>/ ' + (a.totalQuestions || 75) + ' · ' + pct + '%</small></div>' +
+          '<div class="pct-bar"><div class="pct-bar-fill" style="width:' + pct + '%; background:' + (s === 'PASS' ? 'var(--good)' : 'var(--bad)') + ';"></div></div>';
+        resultHtml = s === 'PASS' ? '<span class="badge badge-pass">PASS</span>' : '<span class="badge badge-fail">FAIL</span>';
+      }
+      var id = escapeHtml(a.id);
+      return '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td style="white-space:nowrap; font-size:.8rem; color:var(--muted);">' + formatWhen(a.timestamp) + '</td>' +
+        '<td><span class="badge ' + getClassBadgeClass('Class ' + n) + '">Class ' + (RT_ROMAN[n] || n) + '</span></td>' +
+        '<td><strong>' + escapeHtml(a.studentName || '-') + '</strong></td>' +
+        '<td style="white-space:nowrap;"><a href="tel:' + escapeHtml(String(a.studentPhone || '').replace(/[^\d+]/g, '')) + '" style="color:inherit; text-decoration:none; font-variant-numeric:tabular-nums;">' + escapeHtml(a.studentPhone || '-') + '</a></td>' +
+        '<td><code>' + escapeHtml(a.schoolCode || '-') + '</code></td>' +
+        '<td style="max-width:180px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;" title="' + escapeHtml(a.diocese || '') + '">' + escapeHtml(a.diocese || '-') + '</td>' +
+        '<td>' + marksHtml + '</td>' +
+        '<td style="font-variant-numeric:tabular-nums; white-space:nowrap;">' + (rtDone(a) ? rtCorrect(a) + ' / ' + (a.questionCount || 25) : '-') + '</td>' +
+        '<td>' + resultHtml + '</td>' +
+        '<td style="white-space:nowrap; font-size:.8rem; color:var(--muted);">' + escapeHtml(a.durationStr || '-') + '</td>' +
+        '<td style="white-space:nowrap;">' +
+          '<button type="button" class="btn-row-action" onclick="viewAttempt(\'' + id + '\')">👁️ View</button> ' +
+          '<button type="button" class="btn-row-action delete" onclick="deleteAttempt(\'' + id + '\')">🗑️</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  ['rtSearch', 'rtClass', 'rtStatus', 'rtSort'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', renderRetest);
+    el.addEventListener('change', renderRetest);
+  });
+
+  window.exportRetestCSV = function(){
+    var list = getFilteredRetests();
+    if (!list.length){ alert('No retest attempts to export.'); return; }
+    var esc = function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var rows = [['Date', 'Time', 'Class', 'Student Name', 'Phone Number', 'Sunday School Code', 'Diocese',
+      'Marks (out of 75)', 'Correct (out of 25)', 'Percentage', 'Result', 'Time Taken', 'Attempt ID']];
+    list.forEach(function(a){
+      var d = new Date(a.timestamp);
+      rows.push([
+        isNaN(d) ? (a.dateStr || '') : d.toLocaleDateString('en-GB'),
+        isNaN(d) ? (a.timeStr || '') : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        'Class ' + (RT_ROMAN[rtClassNum(a)] || rtClassNum(a)),
+        a.studentName || '', a.studentPhone || '', a.schoolCode || '', a.diocese || '',
+        rtDone(a) ? (a.score || 0) : '', rtDone(a) ? rtCorrect(a) : '', rtDone(a) ? (a.percentage || 0) + '%' : '',
+        rtStatus(a), a.durationStr || '', a.id || ''
+      ]);
+    });
+    var csv = '\ufeff' + rows.map(function(r){ return r.map(esc).join(','); }).join('\r\n');
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    link.download = 'Annual_Retest_Results_' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(function(){ URL.revokeObjectURL(link.href); link.remove(); }, 500);
+  };
+
   var ALL_CLASSES = ['Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
 
   function getClassBadgeClass(className){
@@ -1472,8 +1705,7 @@ function doGet(e) {
     var sortBy = document.getElementById('sortBy').value;
 
     var filtered = attemptsData.filter(function(a){
-      if (cFilter === 'RETEST'){ if (a.examType !== 'RETEST') return false; }
-      else if (cFilter && a.className !== cFilter) return false;
+      if (cFilter && a.className !== cFilter) return false;
       if (dFilterVal && a.diocese !== dFilterVal) return false;
       if (sFilter){
         var itemStatus = (a.status || '').toUpperCase();
@@ -1609,7 +1841,7 @@ function doGet(e) {
   // Row Actions: View Detail
   var activeModalItem = null;
   window.viewAttempt = function(id){
-    var item = attemptsData.find(function(a){ return a.id === id; });
+    var item = getAttempts().find(function(a){ return a.id === id; });
     if (!item) return;
     activeModalItem = item;
 
@@ -1632,7 +1864,10 @@ function doGet(e) {
       '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">' +
         '<div><strong>Class:</strong> ' + escapeHtml(item.className || '-') + '</div>' +
         '<div><strong>Status:</strong> ' + statusBadge + '</div>' +
-        '<div><strong>Score:</strong> ' + (item.score || 0) + ' / ' + (item.totalQuestions || 30) + ' (' + (item.percentage || 0) + '%)</div>' +
+        (isRetest(item)
+          ? '<div><strong>Marks:</strong> ' + (item.score || 0) + ' / ' + (item.totalQuestions || 75) + ' (' + (item.percentage || 0) + '%)</div>' +
+            '<div><strong>Correct:</strong> ' + (item.correctAnswers != null ? item.correctAnswers : '-') + ' of ' + (item.questionCount || 25) + '</div>'
+          : '<div><strong>Score:</strong> ' + (item.score || 0) + ' / ' + (item.totalQuestions || 30) + ' (' + (item.percentage || 0) + '%)</div>') +
         '<div><strong>Duration:</strong> ' + escapeHtml(item.durationStr || '-') + '</div>' +
         '<div style="grid-column:span 2;"><strong>Timestamp:</strong> ' + escapeHtml(item.timestamp || item.dateStr || '-') + '</div>' +
       '</div>';
@@ -1668,15 +1903,14 @@ function doGet(e) {
   window.deleteAttempt = function(id){
     if (!confirm('Are you sure you want to delete this candidate attempt?')) return;
     markDeleted([id]);
-    var updated = attemptsData.filter(function(a){ return a.id !== id; });
-    saveAttempts(updated);
+    saveAttempts(getAttempts().filter(function(a){ return a.id !== id; }));
   };
 
   window.clearAllAttempts = function(){
     if (!attemptsData.length) return;
-    if (!confirm('WARNING: Are you sure you want to clear ALL attempt records? This action cannot be undone.')) return;
+    if (!confirm('WARNING: Are you sure you want to clear ALL practice exam records? Annual retest results are kept. This action cannot be undone.')) return;
     markDeleted(attemptsData.map(function(a){ return a.id; }));
-    saveAttempts([]);
+    saveAttempts(getAttempts().filter(isRetest));
   };
 
   // Sample Data Generator

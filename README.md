@@ -57,7 +57,8 @@ A separate, unlisted page for students who failed or were absent in the annual e
 - **Share Result on WhatsApp** shares a result image on phones (share sheet), or opens WhatsApp with the result text and saves the image on computers.
 - One submitted retest per class per phone number on the same device.
 - Questions and school codes are read from `class5.html` … `class9.html` at run time, so edit them there.
-- Attempts are saved as `Class N Retest` (with `examType: "RETEST"`), and `score` / `totalQuestions` hold marks / 75. In the admin portal, filter by **Annual Retest**.
+- Attempts are saved as `Class N Retest` (with `examType: "RETEST"`), and `score` / `totalQuestions` hold marks / 75.
+- In `admin.html`, retests have their own **Annual Retest Results** section: per-class summary cards, search and filters, a results table (marks out of 75, correct answers, result), and **Export Retest CSV**. The practice-exam statistics, table and **Clear Logs** leave retest records out.
 
 **Invigilator PIN setup:** set `ADMIN_KEY` in `apps-script.gs` to your own secret, paste the script into Apps Script and deploy a **new version**. Then in `admin.html` → **Retest PIN**, enter that key and click **Generate New PIN**. The PIN is stored and checked only by the Apps Script; generating a new one replaces the old one. After 60 wrong PINs in 10 minutes, checks are paused for 10 minutes.
 
