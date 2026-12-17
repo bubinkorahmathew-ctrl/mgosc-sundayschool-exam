@@ -52,7 +52,7 @@ The **Give Feedback** button on the home page sends a message (optional name, cl
 A separate, unlisted page for students who failed or were absent in the annual exam (Classes V–IX). It is linked from the home page (the **Annual Retest Exam** banner below the Class V–IX cards) and asks search engines not to index it. The invigilator PIN is what stops anyone starting it without supervision. `retest.html?class=7` opens a class directly.
 
 - The student enters name, phone, Sunday School code and diocese (same code rules as the class pages), then the **invigilator enters a 6-digit PIN** to start.
-- 25 questions drawn at random from that class's bank, **3 marks each, out of 75**, 25 minutes, pass mark 50%. Settings are at the top of the script in `retest.html`.
+- 25 questions drawn at random from that class's bank, **3 marks each, out of 75**, 60 minutes, pass mark 50%. Settings are at the top of the script in `retest.html`.
 - Right or wrong is never shown during the exam; answers can be changed until submitting. Only the marks are shown at the end, with no answer review.
 - **Share Result on WhatsApp** shares a result image on phones (share sheet), or opens WhatsApp with the result text and saves the image on computers.
 - One submitted retest per class per phone number on the same device.

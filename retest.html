@@ -346,7 +346,7 @@
       <strong data-t="rulesTitle">Exam rules</strong>
       <ul>
         <li data-t="rule1">25 questions · 3 marks each · Total 75 marks</li>
-        <li data-t="rule2">Time: 25 minutes. The exam submits itself when time is up.</li>
+        <li data-t="rule2">Time: 60 minutes. The exam submits itself when time is up.</li>
         <li data-t="rule3">Correct answers are not shown during the exam. Your marks appear only at the end.</li>
         <li data-t="rule4">You can change an answer before submitting. Unanswered questions get 0 marks.</li>
         <li data-t="rule5">After you fill in your details, the invigilator enters a 6-digit PIN to start the exam.</li>
@@ -364,7 +364,7 @@
     </div>
     <div class="progress-wrap">
       <span id="progressLabel"></span>
-      <span class="timer-badge" id="timerBadge">⏱️ <span id="timerText">25:00</span></span>
+      <span class="timer-badge" id="timerBadge">⏱️ <span id="timerText">60:00</span></span>
       <span id="answeredLabel"></span>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0"></div></div>
@@ -450,7 +450,7 @@
 // ---- Retest settings ----
 var NUM_QUESTIONS = 25;
 var MARKS_PER_QUESTION = 3;          // 25 x 3 = 75
-var TOTAL_TIME_SECONDS = 25 * 60;    // 25 minutes
+var TOTAL_TIME_SECONDS = 60 * 60;    // 60 minutes
 var PASS_PERCENT = 50;               // same pass mark as the regular exams
 var CLASS_ROMAN = { 5:'V', 6:'VI', 7:'VII', 8:'VIII', 9:'IX' };
 var TOTAL_MARKS = NUM_QUESTIONS * MARKS_PER_QUESTION;
@@ -466,7 +466,7 @@ var UI = {
     codeError:"Wrong code for this diocese. Please contact your Sunday School HM.",
     rulesTitle:"Exam rules",
     rule1:"25 questions · 3 marks each · Total 75 marks",
-    rule2:"Time: 25 minutes. The exam submits itself when time is up.",
+    rule2:"Time: 60 minutes. The exam submits itself when time is up.",
     rule3:"Correct answers are not shown during the exam. Your marks appear only at the end.",
     rule4:"You can change an answer before submitting. Unanswered questions get 0 marks.",
     rule5:"After you fill in your details, the invigilator enters a 6-digit PIN to start the exam.",
@@ -504,7 +504,7 @@ var UI = {
     codeError:"ഈ ഭദ്രാസനത്തിന് തെറ്റായ കോഡ്. ദയവായി സൺഡേ സ്കൂൾ HM മായി ബന്ധപ്പെടുക.",
     rulesTitle:"പരീക്ഷാ നിർദ്ദേശങ്ങൾ",
     rule1:"25 ചോദ്യങ്ങൾ · ഓരോന്നിനും 3 മാർക്ക് · ആകെ 75 മാർക്ക്",
-    rule2:"സമയം: 25 മിനിറ്റ്. സമയം കഴിഞ്ഞാൽ പരീക്ഷ സ്വയം സമർപ്പിക്കപ്പെടും.",
+    rule2:"സമയം: 60 മിനിറ്റ്. സമയം കഴിഞ്ഞാൽ പരീക്ഷ സ്വയം സമർപ്പിക്കപ്പെടും.",
     rule3:"പരീക്ഷയ്ക്കിടെ ശരിയുത്തരങ്ങൾ കാണിക്കില്ല. മാർക്ക് അവസാനം മാത്രം.",
     rule4:"സമർപ്പിക്കുന്നതിനു മുൻപ് ഉത്തരം മാറ്റാം. ഉത്തരം നൽകാത്ത ചോദ്യങ്ങൾക്ക് 0 മാർക്ക്.",
     rule5:"വിവരങ്ങൾ നൽകിയശേഷം, പരീക്ഷ ആരംഭിക്കാൻ ഇൻവിജിലേറ്റർ 6 അക്ക പിൻ നൽകും.",
