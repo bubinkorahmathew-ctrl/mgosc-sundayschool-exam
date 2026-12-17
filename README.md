@@ -49,7 +49,7 @@ The **Give Feedback** button on the home page sends a message (optional name, cl
 
 ### Annual retest exam (`retest.html`)
 
-A separate, unlisted page for students who failed or were absent in the annual exam (Classes V–IX). It is not linked from `index.html` and asks search engines not to index it, so share the link only with invigilators. `retest.html?class=7` opens a class directly.
+A separate, unlisted page for students who failed or were absent in the annual exam (Classes V–IX). It is linked from the home page (the **Annual Retest Exam** banner below the Class V–IX cards) and asks search engines not to index it. The invigilator PIN is what stops anyone starting it without supervision. `retest.html?class=7` opens a class directly.
 
 - The student enters name, phone, Sunday School code and diocese (same code rules as the class pages), then the **invigilator enters a 6-digit PIN** to start.
 - 25 questions drawn at random from that class's bank, **3 marks each, out of 75**, 25 minutes, pass mark 50%. Settings are at the top of the script in `retest.html`.
