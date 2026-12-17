@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Annual Retest Exam — Classes V to IX</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap');
+
+  :root{
+    --bg:#faf6ec; --surface:#ffffff; --surface-2:#f1e8d6; --ink:#2a1e14; --muted:#7a6c58;
+    --border:#e4d8bf; --accent:#235482; --accent-ink:#ffffff; --gold:#a97a26;
+    --good:#3f7d53; --good-bg:#e7f2ea; --bad:#b23a32; --bad-bg:#f8e9e7;
+    --warn:#b45309; --warn-bg:#fef3c7; --wa:#1f9d55;
+    --shadow: 0 18px 40px -20px rgba(42,30,20,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1620; --surface:#15202b; --surface-2:#1c2a38; --ink:#eef1ea; --muted:#a6b3a4;
+      --border:#273748; --accent:#6ea8dc; --accent-ink:#0a1724; --gold:#dcb567;
+      --good:#7fcf9a; --good-bg:#1f3327; --bad:#e2948c; --bad-bg:#3a2320;
+      --warn:#fcd34d; --warn-bg:#3d2c14; --shadow: 0 18px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1620; --surface:#15202b; --surface-2:#1c2a38; --ink:#eef1ea; --muted:#a6b3a4;
+    --border:#273748; --accent:#6ea8dc; --accent-ink:#0a1724; --gold:#dcb567;
+    --good:#7fcf9a; --good-bg:#1f3327; --bad:#e2948c; --bad-bg:#3a2320;
+    --warn:#fcd34d; --warn-bg:#3d2c14; --shadow: 0 18px 40px -20px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(720px 420px at 12% -8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+      radial-gradient(640px 460px at 108% 8%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Source Sans 3', system-ui, sans-serif;
+    padding-inline:16px; padding-block:32px;
+    display:flex; justify-content:center;
+  }
+  body.malayalam{ font-family:'Noto Sans Malayalam', 'Source Sans 3', sans-serif; }
+
+  .app{ width:100%; max-width:640px; animation:fadeUp .5s ease both; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+  .home-link{
+    display:inline-block; margin-bottom:10px; padding:6px 14px;
+    font-size:.8rem; font-weight:700; color:var(--accent); text-decoration:none;
+    background:var(--surface-2); border:1px solid var(--accent); border-radius:999px;
+  }
+  .home-link:hover, .home-link:focus-visible{ background:var(--accent); color:#fff; }
+
+  header.top{ display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+  header.top svg{ width:38px; height:38px; flex:none; }
+  header.top h1{ font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.5rem; line-height:1.15; margin:0; text-wrap:balance; }
+  body.malayalam header.top h1{ font-family:'Noto Sans Malayalam', sans-serif; font-size:1.25rem; }
+  header.top p{ margin:2px 0 0; font-size:.8rem; color:var(--muted); }
+  .retest-tag{
+    display:inline-block; margin-left:6px; padding:2px 9px; border-radius:999px; vertical-align:middle;
+    background:var(--bad-bg); color:var(--bad); font-family:'Source Sans 3', sans-serif;
+    font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  }
+
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:22px;
+    box-shadow:var(--shadow); padding:30px; position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));
+  }
+
+  .field{ margin-bottom:18px; }
+  .field > label, .field-label{
+    display:block; font-weight:600; font-size:.85rem; margin-bottom:6px;
+    color:var(--muted); text-transform:uppercase; letter-spacing:.04em;
+  }
+  input[type="text"], input[type="tel"], select{
+    width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--ink); font-size:1rem; font-family:inherit;
+  }
+  input:focus-visible, select:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .field-error{ display:none; color:var(--bad); font-size:.82rem; margin-top:5px; font-weight:600; }
+
+  .chip-grid{ display:grid; gap:8px; }
+  .chip-grid.lang{ grid-template-columns:1fr 1fr; }
+  .chip-grid.classes{ grid-template-columns:repeat(5, 1fr); }
+  .chip{
+    border:1.5px solid var(--border); background:var(--surface-2); color:var(--ink);
+    padding:11px 8px; border-radius:12px; cursor:pointer; font-size:.95rem; font-weight:700;
+    font-family:inherit; text-align:center; transition:border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .chip small{ display:block; font-size:.68rem; font-weight:600; color:var(--muted); margin-top:1px; }
+  .chip:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .chip[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .chip[aria-pressed="true"] small{ color:inherit; opacity:.8; }
+  .chip:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .load-status{ font-size:.82rem; color:var(--muted); margin-top:6px; min-height:1.2em; }
+  .load-status.err{ color:var(--bad); font-weight:600; }
+
+  .rules{
+    background:var(--surface-2); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:12px; padding:12px 16px; margin:4px 0 18px; font-size:.88rem; line-height:1.55;
+  }
+  .rules strong{ display:block; margin-bottom:4px; }
+  .rules ul{ margin:0; padding-left:18px; }
+
+  .btn-primary{
+    width:100%; margin-top:6px; padding:14px 18px; border-radius:12px; border:none;
+    background:linear-gradient(135deg,var(--accent),color-mix(in srgb, var(--accent) 70%, var(--gold)));
+    color:var(--accent-ink); font-size:1.02rem; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  .btn-primary:disabled{ opacity:.5; cursor:not-allowed; }
+  .btn-primary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .btn-secondary{
+    width:100%; margin-top:10px; padding:12px 18px; border-radius:12px; border:1px solid var(--border);
+    background:transparent; color:var(--ink); font-size:.95rem; font-weight:600; cursor:pointer; font-family:inherit;
+    display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+  }
+  .btn-wa{
+    width:100%; margin-top:14px; padding:14px 18px; border-radius:12px; border:none;
+    background:var(--wa); color:#fff; font-size:1.02rem; font-weight:700; cursor:pointer; font-family:inherit;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .btn-wa svg{ width:22px; height:22px; }
+  .btn-wa:disabled{ opacity:.6; cursor:wait; }
+
+  .student-bar{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px;
+    padding:8px 14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);
+    font-size:.82rem; font-weight:600; color:var(--muted); margin-bottom:16px;
+  }
+  .student-bar strong{ color:var(--ink); }
+
+  .progress-wrap{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-size:.82rem; color:var(--muted); font-weight:600; }
+  .progress-track{ height:8px; border-radius:999px; background:var(--surface-2); overflow:hidden; margin-bottom:16px; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--accent),var(--gold)); border-radius:999px; transition:width .3s ease; }
+  .timer-badge{
+    display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px;
+    background:var(--surface-2); border:1px solid var(--border); font-size:.82rem; font-weight:700;
+    color:var(--ink); font-variant-numeric:tabular-nums;
+  }
+  .timer-badge.warning{ background:var(--warn-bg); border-color:var(--warn); color:var(--warn); }
+  .timer-badge.danger{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); }
+
+  .palette{ display:grid; grid-template-columns:repeat(auto-fill, minmax(34px, 1fr)); gap:6px; margin-bottom:18px; }
+  .palette button{
+    height:32px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--muted);
+    font-size:.8rem; font-weight:700; cursor:pointer; font-family:inherit; font-variant-numeric:tabular-nums;
+  }
+  .palette button.answered{ background:color-mix(in srgb, var(--accent) 18%, var(--surface-2)); color:var(--ink); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .palette button.current{ outline:2px solid var(--gold); outline-offset:1px; color:var(--ink); }
+
+  .q-meta-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .q-marks{ font-size:.76rem; text-transform:uppercase; letter-spacing:.05em; color:var(--gold); font-weight:700; }
+  .btn-translate{
+    border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:999px;
+    padding:4px 12px; font-size:.82rem; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  .q-text{ font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-weight:600; line-height:1.35; margin:0 0 20px; }
+  body.malayalam .q-text{ font-family:'Noto Sans Malayalam', sans-serif; font-size:1.12rem; line-height:1.6; }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+  .option{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:13px 15px;
+    border-radius:12px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink);
+    font-size:1rem; font-family:inherit; cursor:pointer; transition:border-color .12s ease, background .12s ease;
+  }
+  .option .letter{
+    flex:none; width:26px; height:26px; border-radius:999px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700;
+    color:var(--muted); background:var(--surface);
+  }
+  .option:hover{ border-color:var(--gold); }
+  .option:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .option[aria-checked="true"]{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
+  .option[aria-checked="true"] .letter{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+
+  .nav-row{ display:flex; gap:10px; align-items:center; }
+  .nav-row .spacer{ flex:1; }
+  .btn-nav{
+    padding:11px 20px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink);
+    font-weight:700; font-size:.95rem; cursor:pointer; font-family:inherit;
+  }
+  .btn-nav.primary{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); min-width:130px; }
+  .btn-nav:disabled{ opacity:.4; cursor:not-allowed; }
+  .btn-abort{
+    padding:10px 14px; border-radius:10px; border:1px solid var(--bad); background:transparent; color:var(--bad);
+    font-weight:700; font-size:.88rem; cursor:pointer; font-family:inherit;
+  }
+  @media (max-width:440px){
+    .card{ padding:20px; }
+    .nav-row{ flex-wrap:wrap; }
+    .nav-row .spacer{ display:none; }
+    .btn-nav{ flex:1; }
+    .btn-abort{ order:3; width:100%; }
+    .chip-grid.classes{ grid-template-columns:repeat(3, 1fr); }
+  }
+
+  .score-hero{ text-align:center; }
+  .result-head{ font-family:'Cormorant Garamond', serif; font-size:1.3rem; font-weight:700; margin:4px 0 12px; }
+  body.malayalam .result-head{ font-family:'Noto Sans Malayalam', sans-serif; font-size:1.1rem; }
+  .result-details{
+    display:inline-block; text-align:left; background:var(--surface-2); border:1px solid var(--border);
+    border-radius:14px; padding:12px 20px; font-size:.88rem; margin:0 0 16px; line-height:1.7; width:100%; max-width:400px;
+  }
+  .result-details div{ display:flex; gap:12px; justify-content:space-between; }
+  .result-details .label{ color:var(--muted); font-weight:600; }
+  .result-details .val{ font-weight:700; text-align:right; overflow-wrap:anywhere; }
+  .score-num{ font-family:'Cormorant Garamond', serif; font-weight:700; font-size:3.6rem; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .score-sub{ font-size:1rem; font-weight:700; color:var(--muted); margin-top:4px; }
+  .verdict{ display:inline-block; margin-top:12px; padding:6px 18px; border-radius:999px; font-weight:700; font-size:.9rem; letter-spacing:.04em; }
+  .verdict.pass{ background:var(--good-bg); color:var(--good); }
+  .verdict.fail{ background:var(--bad-bg); color:var(--bad); }
+  .note{ font-size:.8rem; color:var(--muted); text-align:center; margin-top:12px; }
+  .share-msg{ font-size:.82rem; color:var(--good); text-align:center; margin-top:8px; min-height:1.1em; font-weight:600; }
+
+  .modal-overlay{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000; align-items:center; justify-content:center; padding:16px; }
+  .modal-overlay.active{ display:flex; }
+  .modal-box{
+    background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:26px 22px 20px;
+    max-width:400px; width:100%; text-align:center; box-shadow:0 24px 48px -16px rgba(0,0,0,.5);
+  }
+  .modal-box h3{ font-size:1.3rem; margin:0 0 8px; }
+  .modal-box p{ color:var(--muted); font-size:.92rem; margin:0 0 20px; line-height:1.5; }
+  .modal-actions{ display:flex; gap:10px; }
+  .modal-actions button{ flex:1; padding:11px 14px; border-radius:10px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit; }
+  .m-cancel{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); }
+  .m-confirm{ border:none; background:var(--accent); color:var(--accent-ink); }
+  .m-confirm.danger{ background:var(--bad); color:#fff; }
+
+  .pin-input{
+    width:100%; max-width:240px; padding:12px; border-radius:12px; border:1.5px solid var(--border);
+    background:var(--surface-2); color:var(--ink); font-size:1.8rem; font-weight:700; letter-spacing:.5em;
+    text-align:center; font-family:inherit; font-variant-numeric:tabular-nums;
+  }
+  .pin-input:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  #pinError{ text-align:center; }
+
+  footer.credit{ text-align:center; font-size:.72rem; color:var(--muted); margin-top:18px; }
+  footer.credit a{ color:inherit; }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <img src="header.jpg" alt="Sunday School header" style="max-width:100%;height:auto;margin:16px 0;">
+  <a class="home-link" id="homeLink" href="index.html" data-t="homeLink">&larr; Go to Home Page</a>
+
+  <header class="top">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" stroke="var(--gold)" stroke-width="1.4"/>
+      <path d="M20 8v24M12 15h16" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1><span data-t="title">Annual Retest Exam</span> <span class="retest-tag" data-t="tag">Retest</span></h1>
+      <p data-t="subtitle">For students who failed or were absent in the annual exam · Classes V – IX</p>
+    </div>
+  </header>
+
+  <!-- Setup -->
+  <section class="card" id="screenSetup">
+    <div class="field">
+      <span class="field-label" data-t="lblLang">Exam Language</span>
+      <div class="chip-grid lang" role="group">
+        <button type="button" class="chip" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="chip" data-lang="ml" aria-pressed="false">മലയാളം</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label" data-t="lblClass">Select Your Class</span>
+      <div class="chip-grid classes" id="classChips" role="group">
+        <button type="button" class="chip" data-class="5" aria-pressed="false">V<small data-t="classWord">Class</small></button>
+        <button type="button" class="chip" data-class="6" aria-pressed="false">VI<small data-t="classWord">Class</small></button>
+        <button type="button" class="chip" data-class="7" aria-pressed="false">VII<small data-t="classWord">Class</small></button>
+        <button type="button" class="chip" data-class="8" aria-pressed="false">VIII<small data-t="classWord">Class</small></button>
+        <button type="button" class="chip" data-class="9" aria-pressed="false">IX<small data-t="classWord">Class</small></button>
+      </div>
+      <div class="load-status" id="loadStatus" role="status"></div>
+    </div>
+
+    <div class="field">
+      <label for="studentName" data-t="lblName">Student Name</label>
+      <input type="text" id="studentName" autocomplete="name">
+    </div>
+
+    <div class="field">
+      <label for="studentPhone" data-t="lblPhone">Phone Number</label>
+      <input type="tel" id="studentPhone" inputmode="tel" autocomplete="tel" placeholder="+91xxxxxxxxxx">
+      <div class="field-error" id="phoneError" data-t="phoneError">Enter a valid phone number.</div>
+    </div>
+
+    <div class="field">
+      <label for="schoolCode" data-t="lblCode">Sunday School Code</label>
+      <input type="text" id="schoolCode" inputmode="numeric" autocomplete="off">
+      <div class="field-error" id="codeError" data-t="codeError">Wrong code for this diocese. Please contact your Sunday School HM.</div>
+    </div>
+
+    <div class="field">
+      <label for="dioceseSelect" data-t="lblDiocese">Diocese</label>
+      <select id="dioceseSelect">
+        <option value="" disabled selected data-t="selectDiocese">Select your Diocese</option>
+        <option value="Thiruvananthapuram Diocese">Thiruvananthapuram Diocese (തിരുവനന്തപുരം)</option>
+        <option value="Kollam Diocese">Kollam Diocese (കൊല്ലം)</option>
+        <option value="Kottarakara – Punalur Diocese">Kottarakara – Punalur Diocese (കൊട്ടാരക്കര – പുനലൂർ)</option>
+        <option value="Adoor – Kadampanadu Diocese">Adoor – Kadampanadu Diocese (അടൂർ – കടമ്പനാട്)</option>
+        <option value="Thumpamon Diocese">Thumpamon Diocese (തുമ്പമൺ)</option>
+        <option value="Mavelikara Diocese">Mavelikara Diocese (മാവേലിക്കര)</option>
+        <option value="Niranam Diocese">Niranam Diocese (നിരണം)</option>
+        <option value="Chengannur Diocese">Chengannur Diocese (ചെങ്ങന്നൂർ)</option>
+        <option value="Kottayam Diocese">Kottayam Diocese (കോട്ടയം)</option>
+        <option value="Kottayam Central Diocese">Kottayam Central Diocese (കോട്ടയം സെൻട്രൽ)</option>
+        <option value="Idukki Diocese">Idukki Diocese (ഇടുക്കി)</option>
+        <option value="Kandanad East Diocese">Kandanad East Diocese (കണ്ടനാട് ഈസ്റ്റ്)</option>
+        <option value="Kandanad West Diocese">Kandanad West Diocese (കണ്ടനാട് വെസ്റ്റ്)</option>
+        <option value="Kochi Diocese">Kochi Diocese (കൊച്ചി)</option>
+        <option value="Angamaly Diocese">Angamaly Diocese (അങ്കമാലി)</option>
+        <option value="Angamaly East Diocese">Angamaly East Diocese (അങ്കമാലി ഈസ്റ്റ്)</option>
+        <option value="Angamaly West Diocese">Angamaly West Diocese (അങ്കമാലി വെസ്റ്റ്)</option>
+        <option value="Thrissur Diocese">Thrissur Diocese (തൃശ്ശൂർ)</option>
+        <option value="Kunnamkulam Diocese">Kunnamkulam Diocese (കുന്നംകുളം)</option>
+        <option value="Malabar Diocese">Malabar Diocese (മലബാർ)</option>
+        <option value="Sulthan Bathery Diocese">Sulthan Bathery Diocese (സുൽത്താൻ ബത്തേരി)</option>
+        <option value="Nilackal Diocese">Nilackal Diocese (നിലയ്ക്കൽ)</option>
+        <option value="Bangalore Diocese">Bangalore Diocese (ബാംഗ്ലൂർ)</option>
+        <option value="Bombay Diocese">Bombay Diocese (ബോംബെ)</option>
+        <option value="Calcutta Diocese">Calcutta Diocese (കൽക്കട്ട)</option>
+        <option value="Delhi Diocese">Delhi Diocese (ഡൽഹി)</option>
+        <option value="Ahmedabad Diocese">Ahmedabad Diocese (അഹമ്മദാബാദ്)</option>
+        <option value="Brahmavar Diocese">Brahmavar Diocese (ബ്രഹ്മവാർ)</option>
+        <option value="Madras Diocese">Madras Diocese (മദ്രാസ്)</option>
+        <option value="Diocese of North America (Northeast American Diocese)">Diocese of North America (Northeast American Diocese)</option>
+        <option value="Diocese of Southwest America">Diocese of Southwest America</option>
+        <option value="Diocese of UK, Europe, and Africa">Diocese of UK, Europe, and Africa</option>
+      </select>
+    </div>
+
+    <div class="rules">
+      <strong data-t="rulesTitle">Exam rules</strong>
+      <ul>
+        <li data-t="rule1">25 questions · 3 marks each · Total 75 marks</li>
+        <li data-t="rule2">Time: 25 minutes. The exam submits itself when time is up.</li>
+        <li data-t="rule3">Correct answers are not shown during the exam. Your marks appear only at the end.</li>
+        <li data-t="rule4">You can change an answer before submitting. Unanswered questions get 0 marks.</li>
+        <li data-t="rule5">After you fill in your details, the invigilator enters a 6-digit PIN to start the exam.</li>
+      </ul>
+    </div>
+
+    <button class="btn-primary" id="startBtn" disabled data-t="btnStart">Start Retest</button>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card" id="screenQuiz" hidden>
+    <div class="student-bar">
+      <div><strong id="barName"></strong> · <strong id="barClass"></strong></div>
+      <div><span data-t="codePrefix">Code:</span> <strong id="barCode"></strong></div>
+    </div>
+    <div class="progress-wrap">
+      <span id="progressLabel"></span>
+      <span class="timer-badge" id="timerBadge">⏱️ <span id="timerText">25:00</span></span>
+      <span id="answeredLabel"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0"></div></div>
+    <div class="palette" id="palette" aria-label="Questions"></div>
+
+    <div class="q-meta-row">
+      <span class="q-marks" data-t="marksEach">3 Marks</span>
+      <button type="button" class="btn-translate" id="btnTranslate">🌐 <span id="translateText">മലയാളം</span></button>
+    </div>
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="qOptions" role="radiogroup"></div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-abort" id="abortBtn" data-t="btnAbort">✕ Abort</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn-nav" id="prevBtn" data-t="btnPrev">← Previous</button>
+      <button type="button" class="btn-nav primary" id="nextBtn"></button>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="card" id="screenResult" hidden>
+    <div class="score-hero">
+      <div class="result-head" id="resHead"></div>
+      <div class="result-details">
+        <div><span class="label" data-t="resName">Student</span><span class="val" id="resName"></span></div>
+        <div><span class="label" data-t="resPhone">Phone</span><span class="val" id="resPhone"></span></div>
+        <div><span class="label" data-t="resCode">Sunday School Code</span><span class="val" id="resCode"></span></div>
+        <div><span class="label" data-t="resDiocese">Diocese</span><span class="val" id="resDiocese"></span></div>
+        <div><span class="label" data-t="resTime">Time Taken</span><span class="val" id="resTime"></span></div>
+        <div><span class="label" data-t="resDate">Date</span><span class="val" id="resDate"></span></div>
+      </div>
+      <div class="score-num" id="scoreNum"></div>
+      <div class="score-sub" id="scoreSub"></div>
+      <div><span class="verdict" id="verdict"></span></div>
+    </div>
+
+    <button type="button" class="btn-wa" id="waBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.87 9.87 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.5.05-.98.24-3.3-.69-2.8-1.1-4.58-3.97-4.72-4.15-.13-.18-1.12-1.49-1.12-2.85 0-1.35.71-2.02.96-2.29.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.32.07.12.07.68-.17 1.36Z"/></svg>
+      <span data-t="btnWhatsApp">Share Result on WhatsApp</span>
+    </button>
+    <div class="share-msg" id="shareMsg" role="status"></div>
+    <button type="button" class="btn-secondary" id="downloadBtn">⬇️ <span data-t="btnDownload">Save Result Image</span></button>
+    <a href="index.html" class="btn-secondary">🏠 <span data-t="btnHome">Back to Home Page</span></a>
+    <p class="note" data-t="resultNote">Show this result to your Sunday School HM. Correct answers are not published for the retest.</p>
+  </section>
+
+  <footer class="credit">M.G.O.S.C Sunday School · OSSAE · developed by <a href="https://portfolio-pi-roan-40.vercel.app/" target="_blank" rel="noopener noreferrer">bubinkm</a></footer>
+</div>
+
+<!-- Confirmation modal (start / submit / abort) -->
+<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-box">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button type="button" class="m-cancel" id="confirmCancel"></button>
+      <button type="button" class="m-confirm" id="confirmOk"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Invigilator PIN modal -->
+<div class="modal-overlay" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="modal-box">
+    <div style="font-size:2.4rem; margin-bottom:6px;" aria-hidden="true">🔐</div>
+    <h3 id="pinTitle" data-t="pinTitle">Invigilator PIN</h3>
+    <p data-t="pinMsg">Hand the device to the invigilator. The invigilator enters the 6-digit PIN to start the exam.</p>
+    <input type="password" id="pinInput" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="6-digit PIN">
+    <div class="field-error" id="pinError" role="alert"></div>
+    <div class="modal-actions" style="margin-top:18px;">
+      <button type="button" class="m-cancel" id="pinCancel" data-t="cancel">Cancel</button>
+      <button type="button" class="m-confirm" id="pinOk" data-t="pinOk">Verify &amp; Start</button>
+    </div>
+  </div>
+</div>
+
+<script src="sync-config.js"></script>
+<script>
+(function(){
+"use strict";
+
+// ---- Retest settings ----
+var NUM_QUESTIONS = 25;
+var MARKS_PER_QUESTION = 3;          // 25 x 3 = 75
+var TOTAL_TIME_SECONDS = 25 * 60;    // 25 minutes
+var PASS_PERCENT = 50;               // same pass mark as the regular exams
+var CLASS_ROMAN = { 5:'V', 6:'VI', 7:'VII', 8:'VIII', 9:'IX' };
+var TOTAL_MARKS = NUM_QUESTIONS * MARKS_PER_QUESTION;
+
+var UI = {
+  en: {
+    homeLink:"← Go to Home Page", title:"Annual Retest Exam", tag:"Retest",
+    subtitle:"For students who failed or were absent in the annual exam · Classes V – IX",
+    lblLang:"Exam Language", lblClass:"Select Your Class", classWord:"Class",
+    lblName:"Student Name", lblPhone:"Phone Number", lblCode:"Sunday School Code", lblDiocese:"Diocese",
+    selectDiocese:"Select your Diocese", namePh:"Enter your full name", codePh:"Enter Sunday School Code",
+    phoneError:"Enter a valid phone number.",
+    codeError:"Wrong code for this diocese. Please contact your Sunday School HM.",
+    rulesTitle:"Exam rules",
+    rule1:"25 questions · 3 marks each · Total 75 marks",
+    rule2:"Time: 25 minutes. The exam submits itself when time is up.",
+    rule3:"Correct answers are not shown during the exam. Your marks appear only at the end.",
+    rule4:"You can change an answer before submitting. Unanswered questions get 0 marks.",
+    rule5:"After you fill in your details, the invigilator enters a 6-digit PIN to start the exam.",
+    btnStart:"Start Retest", chooseClass:"Choose your class to begin",
+    loading:"Loading Class {c} questions…", loaded:"Class {c} ready · {n} questions in the bank",
+    loadFail:"Could not load the questions. Check your internet connection and choose the class again.",
+    codePrefix:"Code:", question:"Question", answered:"Answered", marksEach:"3 Marks",
+    btnPrev:"← Previous", btnNext:"Next →", btnSubmit:"Submit Exam", btnAbort:"✕ Abort",
+    submitTitle:"Submit the exam?", submitMsg:"You have answered {a} of 25 questions. You cannot change answers after submitting.",
+    submitMsgLeft:"{u} question(s) are not answered and will get 0 marks. Submit anyway?",
+    submitOk:"Submit", keepGoing:"Keep Answering",
+    abortTitle:"Abort the retest?", abortMsg:"Your answers will be lost and this attempt will be recorded as aborted.",
+    abortOk:"Yes, Abort", timeUp:"⏰ Time is up! Your exam has been submitted.",
+    doneTitle:"Retest already completed", doneMsg:"A Class {c} retest has already been submitted with this phone number on this device. Your result is shown below.",
+    ok:"OK",
+    resHead:"Class {c} · Annual Retest Result",
+    resName:"Student", resPhone:"Phone", resCode:"Sunday School Code", resDiocese:"Diocese", resTime:"Time Taken", resDate:"Date",
+    outOf:"{m} / 75", correctOf:"{k} of 25 correct · {p}%", pass:"PASS", fail:"FAIL",
+    btnWhatsApp:"Share Result on WhatsApp", btnDownload:"Save Result Image", btnHome:"Back to Home Page",
+    resultNote:"Show this result to your Sunday School HM. Correct answers are not published for the retest.",
+    preparing:"Preparing image…", saved:"✅ Result image saved", sharedText:"Opening WhatsApp…",
+    pinTitle:"Invigilator PIN", pinMsg:"Hand the device to the invigilator. The invigilator enters the 6-digit PIN to start the exam.",
+    pinOk:"Verify & Start", pinChecking:"Checking PIN…", pinWrong:"Wrong PIN. Please check with the invigilator.",
+    pinSix:"Enter all 6 digits.", pinLocked:"Too many wrong PINs. Wait 10 minutes and try again.",
+    pinOffline:"Could not check the PIN. Check the internet connection and try again.",
+    noCloud:"This exam is not connected to the result server. Please inform the invigilator."
+  },
+  ml: {
+    homeLink:"← ഹോം പേജിലേക്ക് പോകുക", title:"വാർഷിക പുനഃപരീക്ഷ", tag:"Retest",
+    subtitle:"വാർഷിക പരീക്ഷയിൽ പരാജയപ്പെട്ടവർക്കും ഹാജരാകാത്തവർക്കും · ക്ലാസ്സ് V – IX",
+    lblLang:"പരീക്ഷ ഭാഷ", lblClass:"ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക", classWord:"ക്ലാസ്സ്",
+    lblName:"വിദ്യാർത്ഥിയുടെ പേര്", lblPhone:"ഫോൺ നമ്പർ", lblCode:"സൺഡേ സ്കൂൾ കോഡ്", lblDiocese:"ഭദ്രാസനം",
+    selectDiocese:"ഭദ്രാസനം തിരഞ്ഞെടുക്കുക", namePh:"മുഴുവൻ പേര് നൽകുക", codePh:"സൺഡേ സ്കൂൾ കോഡ് നൽകുക",
+    phoneError:"ശരിയായ ഫോൺ നമ്പർ നൽകുക.",
+    codeError:"ഈ ഭദ്രാസനത്തിന് തെറ്റായ കോഡ്. ദയവായി സൺഡേ സ്കൂൾ HM മായി ബന്ധപ്പെടുക.",
+    rulesTitle:"പരീക്ഷാ നിർദ്ദേശങ്ങൾ",
+    rule1:"25 ചോദ്യങ്ങൾ · ഓരോന്നിനും 3 മാർക്ക് · ആകെ 75 മാർക്ക്",
+    rule2:"സമയം: 25 മിനിറ്റ്. സമയം കഴിഞ്ഞാൽ പരീക്ഷ സ്വയം സമർപ്പിക്കപ്പെടും.",
+    rule3:"പരീക്ഷയ്ക്കിടെ ശരിയുത്തരങ്ങൾ കാണിക്കില്ല. മാർക്ക് അവസാനം മാത്രം.",
+    rule4:"സമർപ്പിക്കുന്നതിനു മുൻപ് ഉത്തരം മാറ്റാം. ഉത്തരം നൽകാത്ത ചോദ്യങ്ങൾക്ക് 0 മാർക്ക്.",
+    rule5:"വിവരങ്ങൾ നൽകിയശേഷം, പരീക്ഷ ആരംഭിക്കാൻ ഇൻവിജിലേറ്റർ 6 അക്ക പിൻ നൽകും.",
+    btnStart:"പുനഃപരീക്ഷ ആരംഭിക്കുക", chooseClass:"ആരംഭിക്കാൻ ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക",
+    loading:"ക്ലാസ്സ് {c} ചോദ്യങ്ങൾ ലോഡ് ചെയ്യുന്നു…", loaded:"ക്ലാസ്സ് {c} തയ്യാർ · ചോദ്യബാങ്കിൽ {n} ചോദ്യങ്ങൾ",
+    loadFail:"ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക.",
+    codePrefix:"കോഡ്:", question:"ചോദ്യം", answered:"ഉത്തരം നൽകിയത്", marksEach:"3 മാർക്ക്",
+    btnPrev:"← മുൻപത്തേത്", btnNext:"അടുത്തത് →", btnSubmit:"സമർപ്പിക്കുക", btnAbort:"✕ ഉപേക്ഷിക്കുക",
+    submitTitle:"പരീക്ഷ സമർപ്പിക്കണോ?", submitMsg:"25-ൽ {a} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി. സമർപ്പിച്ചശേഷം ഉത്തരങ്ങൾ മാറ്റാനാവില്ല.",
+    submitMsgLeft:"{u} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകിയിട്ടില്ല, അവയ്ക്ക് 0 മാർക്ക്. എന്നിട്ടും സമർപ്പിക്കണോ?",
+    submitOk:"സമർപ്പിക്കുക", keepGoing:"തുടരുക",
+    abortTitle:"പുനഃപരീക്ഷ ഉപേക്ഷിക്കണോ?", abortMsg:"നിങ്ങളുടെ ഉത്തരങ്ങൾ നഷ്ടപ്പെടും; ഈ ശ്രമം ഉപേക്ഷിച്ചതായി രേഖപ്പെടുത്തും.",
+    abortOk:"അതെ, ഉപേക്ഷിക്കുക", timeUp:"⏰ സമയം കഴിഞ്ഞു! പരീക്ഷ സമർപ്പിച്ചു.",
+    doneTitle:"പുനഃപരീക്ഷ ഇതിനകം പൂർത്തിയാക്കി", doneMsg:"ഈ ഫോൺ നമ്പറിൽ ഈ ഉപകരണത്തിൽനിന്ന് ക്ലാസ്സ് {c} പുനഃപരീക്ഷ ഇതിനകം സമർപ്പിച്ചിട്ടുണ്ട്. ഫലം താഴെ കാണാം.",
+    ok:"ശരി",
+    resHead:"ക്ലാസ്സ് {c} · വാർഷിക പുനഃപരീക്ഷാ ഫലം",
+    resName:"വിദ്യാർത്ഥി", resPhone:"ഫോൺ", resCode:"സൺഡേ സ്കൂൾ കോഡ്", resDiocese:"ഭദ്രാസനം", resTime:"എടുത്ത സമയം", resDate:"തീയതി",
+    outOf:"{m} / 75", correctOf:"25-ൽ {k} ശരി · {p}%", pass:"വിജയിച്ചു", fail:"പരാജയപ്പെട്ടു",
+    btnWhatsApp:"ഫലം WhatsApp-ൽ പങ്കിടുക", btnDownload:"ഫലത്തിന്റെ ചിത്രം സേവ് ചെയ്യുക", btnHome:"ഹോം പേജിലേക്ക് മടങ്ങുക",
+    resultNote:"ഈ ഫലം നിങ്ങളുടെ സൺഡേ സ്കൂൾ HM-നെ കാണിക്കുക. പുനഃപരീക്ഷയുടെ ശരിയുത്തരങ്ങൾ പ്രസിദ്ധീകരിക്കില്ല.",
+    preparing:"ചിത്രം തയ്യാറാക്കുന്നു…", saved:"✅ ഫലത്തിന്റെ ചിത്രം സേവ് ചെയ്തു", sharedText:"WhatsApp തുറക്കുന്നു…",
+    pinTitle:"ഇൻവിജിലേറ്റർ പിൻ", pinMsg:"ഉപകരണം ഇൻവിജിലേറ്റർക്ക് നൽകുക. പരീക്ഷ ആരംഭിക്കാൻ ഇൻവിജിലേറ്റർ 6 അക്ക പിൻ നൽകും.",
+    pinOk:"പരിശോധിച്ച് ആരംഭിക്കുക", pinChecking:"പിൻ പരിശോധിക്കുന്നു…", pinWrong:"തെറ്റായ പിൻ. ഇൻവിജിലേറ്ററോട് ചോദിക്കുക.",
+    pinSix:"6 അക്കങ്ങളും നൽകുക.", pinLocked:"തെറ്റായ പിൻ പലതവണ നൽകി. 10 മിനിറ്റിനുശേഷം വീണ്ടും ശ്രമിക്കുക.",
+    pinOffline:"പിൻ പരിശോധിക്കാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+    noCloud:"ഈ പരീക്ഷ ഫല സെർവറുമായി ബന്ധിപ്പിച്ചിട്ടില്ല. ദയവായി ഇൻവിജിലേറ്ററെ അറിയിക്കുക."
+  }
+};
+
+var savedLang = localStorage.getItem('ss_lang');
+var lang = (savedLang === 'ml' || savedLang === 'en') ? savedLang : 'en';
+var savedTheme = localStorage.getItem('ss_theme');
+if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.setAttribute('data-theme', savedTheme);
+
+function t(key, vars){
+  var s = (UI[lang] && UI[lang][key]) || UI.en[key] || key;
+  if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+function $(id){ return document.getElementById(id); }
+
+// ---- Loading a class's question bank and school codes from its class page ----
+// The class pages stay the single source of truth for questions and codes.
+var cache = {};
+
+function sliceBalanced(src, start, open, close){
+  var i = src.indexOf(open, start), depth = 0, quote = null, esc = false;
+  if (i < 0) return null;
+  for (var j = i; j < src.length; j++){
+    var c = src[j];
+    if (quote){
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'") quote = c;
+    else if (c === open) depth++;
+    else if (c === close){ depth--; if (depth === 0) return src.slice(i, j + 1); }
+  }
+  return null;
+}
+
+function parseClassPage(src){
+  var m = src.search(/var\s+BANK\s*=\s*\[/);
+  if (m < 0) throw new Error('No question bank found');
+  var bank = (new Function('return ' + sliceBalanced(src, m, '[', ']') + ';'))();
+
+  // Code lists: every "var X_CODES = [...]" array, then the DIOCESE_CODES map that uses them.
+  var lists = {}, re = /var\s+([A-Z_]+_CODES)\s*=\s*\[/g, r;
+  while ((r = re.exec(src))){
+    if (r[1] === 'DIOCESE_CODES') continue;
+    lists[r[1]] = JSON.parse(sliceBalanced(src, r.index, '[', ']'));
+  }
+  var dm = src.search(/var\s+DIOCESE_CODES\s*=\s*\{/);
+  if (dm < 0) throw new Error('No diocese codes found');
+  var names = Object.keys(lists);
+  var dioceseCodes = (new Function(names.join(','), 'return ' + sliceBalanced(src, dm, '{', '}') + ';'))
+    .apply(null, names.map(function(n){ return lists[n]; }));
+
+  bank = bank.filter(function(q){
+    return q && q.q && q.q.en && q.q.ml && q.o && q.o.en && q.o.ml && q.o.en.length === 4 && q.o.ml.length === 4 && typeof q.a === 'number';
+  });
+  if (bank.length < NUM_QUESTIONS) throw new Error('Not enough questions');
+  return { bank: bank, dioceseCodes: dioceseCodes };
+}
+
+function loadClass(cls){
+  if (cache[cls]) return Promise.resolve(cache[cls]);
+  return fetch('class' + cls + '.html', { cache: 'no-cache' })
+    .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+    .then(function(src){ cache[cls] = parseClassPage(src); return cache[cls]; });
+}
+
+// ---- Setup form ----
+var nameInput = $('studentName'), phoneInput = $('studentPhone'), codeInput = $('schoolCode');
+var dioceseSelect = $('dioceseSelect'), startBtn = $('startBtn'), loadStatus = $('loadStatus');
+var selectedClass = null, classData = null, loadToken = 0;
+
+function phoneValid(p){ return /^\+?[0-9][0-9\s-]{7,16}$/.test(p) && p.replace(/\D/g, '').length >= 8; }
+function codeValid(){
+  if (!classData) return false;
+  var list = classData.dioceseCodes[dioceseSelect.value];
+  return !!list && list.indexOf(codeInput.value.trim()) !== -1;
+}
+
+function validateSetup(){
+  var p = phoneInput.value.trim(), c = codeInput.value.trim(), d = dioceseSelect.value;
+  $('phoneError').style.display = (p && !phoneValid(p)) ? 'block' : 'none';
+  $('codeError').style.display = (classData && c && d && !codeValid()) ? 'block' : 'none';
+  startBtn.disabled = !(classData && nameInput.value.trim() && phoneValid(p) && c && d && codeValid());
+}
+
+function selectClass(cls){
+  selectedClass = cls; classData = null;
+  document.querySelectorAll('#classChips .chip').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-class') === String(cls)));
+  });
+  loadStatus.className = 'load-status';
+  loadStatus.textContent = t('loading', { c: CLASS_ROMAN[cls] });
+  validateSetup();
+  var token = ++loadToken;
+  loadClass(cls).then(function(data){
+    if (token !== loadToken) return;
+    classData = data;
+    loadStatus.textContent = t('loaded', { c: CLASS_ROMAN[cls], n: data.bank.length });
+    validateSetup();
+  }).catch(function(err){
+    if (token !== loadToken) return;
+    console.error(err);
+    loadStatus.className = 'load-status err';
+    loadStatus.textContent = t('loadFail');
+  });
+}
+
+document.querySelectorAll('#classChips .chip').forEach(function(b){
+  b.addEventListener('click', function(){ selectClass(Number(b.getAttribute('data-class'))); });
+});
+[nameInput, phoneInput, codeInput].forEach(function(el){ el.addEventListener('input', validateSetup); });
+dioceseSelect.addEventListener('change', validateSetup);
+
+// ---- Language ----
+function applyStaticText(){
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
+  nameInput.placeholder = t('namePh');
+  codeInput.placeholder = t('codePh');
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+  document.body.classList.toggle('malayalam', lang === 'ml');
+  document.documentElement.lang = lang;
+  if (selectedClass && classData) loadStatus.textContent = t('loaded', { c: CLASS_ROMAN[selectedClass], n: classData.bank.length });
+  else if (!selectedClass) loadStatus.textContent = t('chooseClass');
+}
+function setLanguage(l){
+  lang = l; localStorage.setItem('ss_lang', l);
+  applyStaticText();
+  if (!$('screenQuiz').hidden) renderQuestion();
+  if (!$('screenResult').hidden) renderResult();
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){
+  b.addEventListener('click', function(){ setLanguage(b.getAttribute('data-lang')); });
+});
+$('btnTranslate').addEventListener('click', function(){ setLanguage(lang === 'en' ? 'ml' : 'en'); });
+
+// ---- Modal ----
+var modal = $('confirmModal'), modalOk = null;
+function openModal(opts){
+  $('confirmTitle').textContent = opts.title;
+  $('confirmMsg').textContent = opts.msg;
+  $('confirmOk').textContent = opts.ok;
+  $('confirmOk').className = 'm-confirm' + (opts.danger ? ' danger' : '');
+  $('confirmCancel').textContent = opts.cancel || '';
+  $('confirmCancel').hidden = !opts.cancel;
+  modalOk = opts.onOk || null;
+  modal.classList.add('active');
+  $('confirmOk').focus();
+}
+function closeModal(){ modal.classList.remove('active'); modalOk = null; }
+$('confirmCancel').addEventListener('click', closeModal);
+$('confirmOk').addEventListener('click', function(){ var fn = modalOk; closeModal(); if (fn) fn(); });
+modal.addEventListener('click', function(e){ if (e.target === modal && !$('confirmCancel').hidden) closeModal(); });
+
+// ---- Exam state ----
+var state = null, timerInterval = null;
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+}
+function doneKey(cls, phone){ return 'ss_retest_done_' + cls + '_' + phone.replace(/\D/g, ''); }
+
+startBtn.addEventListener('click', function(){
+  if (startBtn.disabled) return;
+  var prev = null;
+  try { prev = JSON.parse(localStorage.getItem(doneKey(selectedClass, phoneInput.value)) || 'null'); } catch (e) {}
+  if (prev){
+    state = prev;
+    showResult();
+    openModal({ title: t('doneTitle'), msg: t('doneMsg', { c: CLASS_ROMAN[selectedClass] }), ok: t('ok') });
+    return;
+  }
+  if (!cloudUrl()){
+    openModal({ title: t('pinTitle'), msg: t('noCloud'), ok: t('ok') });
+    return;
+  }
+  openPinModal();
+});
+
+// ---- Invigilator PIN: checked by the Apps Script, never stored in this page ----
+var pinModal = $('pinModal'), pinInput = $('pinInput'), pinError = $('pinError'), pinOk = $('pinOk');
+function cloudUrl(){
+  var url = (window.SS_CLOUD_ENDPOINT || localStorage.getItem('ss_cloud_endpoint') || '').trim();
+  return /^https?:/.test(url) ? url : '';
+}
+function openPinModal(){
+  pinInput.value = '';
+  pinError.style.display = 'none';
+  pinOk.disabled = false;
+  pinModal.classList.add('active');
+  pinInput.focus();
+}
+function pinFail(key){
+  pinError.textContent = t(key);
+  pinError.style.display = 'block';
+  pinOk.disabled = false;
+  pinOk.textContent = t('pinOk');
+  pinInput.select();
+}
+$('pinCancel').addEventListener('click', function(){ pinModal.classList.remove('active'); });
+pinInput.addEventListener('input', function(){ pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 6); });
+pinInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') pinOk.click(); });
+pinOk.addEventListener('click', function(){
+  var pin = pinInput.value;
+  if (!/^\d{6}$/.test(pin)) return pinFail('pinSix');
+  pinOk.disabled = true;
+  pinOk.textContent = t('pinChecking');
+  pinError.style.display = 'none';
+  fetch(cloudUrl() + '?action=checkRetestPin&pin=' + encodeURIComponent(pin) + '&_=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (res && res.pinValid === true){   // an old or wrong script never sends this, so it can't let anyone in
+        pinModal.classList.remove('active');
+        pinOk.textContent = t('pinOk');
+        beginExam();
+      } else pinFail(res.status === 'locked' ? 'pinLocked' : 'pinWrong');
+    })
+    .catch(function(){ pinFail('pinOffline'); });
+});
+
+function beginExam(){
+  var now = new Date();
+  state = {
+    id: 'rt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+    cls: selectedClass,
+    name: nameInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    code: codeInput.value.trim(),
+    diocese: dioceseSelect.value,
+    pool: shuffle(classData.bank).slice(0, NUM_QUESTIONS).map(function(q){
+      return { q: q.q, o: q.o, a: q.a, order: shuffle([0, 1, 2, 3]) };
+    }),
+    picks: [],
+    idx: 0,
+    startedAt: now.toISOString(),
+    secondsUsed: 0,
+    finished: false
+  };
+  for (var i = 0; i < NUM_QUESTIONS; i++) state.picks.push(null);
+
+  sync('IN PROGRESS');
+  $('barName').textContent = state.name;
+  $('barClass').textContent = UI[lang].classWord + ' ' + CLASS_ROMAN[state.cls];
+  $('barCode').textContent = state.code;
+  $('homeLink').hidden = true;
+  $('screenSetup').hidden = true;
+  $('screenQuiz').hidden = false;
+  buildPalette();
+  startTimer();
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  var endAt = Date.now() + TOTAL_TIME_SECONDS * 1000;
+  function tick(){
+    var left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    state.secondsUsed = TOTAL_TIME_SECONDS - left;
+    var m = Math.floor(left / 60), s = left % 60;
+    $('timerText').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    $('timerBadge').className = 'timer-badge' + (left <= 120 ? ' danger' : left <= 300 ? ' warning' : '');
+    if (left <= 0){
+      clearInterval(timerInterval);
+      closeModal();
+      finishExam();
+      openModal({ title: t('timeUp'), msg: '', ok: t('ok') });
+    }
+  }
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function answeredCount(){ return state.picks.filter(function(p){ return p !== null; }).length; }
+
+function buildPalette(){
+  var pal = $('palette');
+  pal.innerHTML = '';
+  state.pool.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = i + 1;
+    b.addEventListener('click', function(){ state.idx = i; renderQuestion(); });
+    pal.appendChild(b);
+  });
+}
+
+function renderQuestion(){
+  var item = state.pool[state.idx], total = state.pool.length, count = answeredCount();
+  $('progressLabel').textContent = t('question') + ' ' + (state.idx + 1) + ' / ' + total;
+  $('answeredLabel').textContent = t('answered') + ': ' + count;
+  $('progressFill').style.width = (count / total * 100) + '%';
+  $('translateText').textContent = lang === 'en' ? 'മലയാളം' : 'English';
+  $('qText').textContent = (state.idx + 1) + '. ' + item.q[lang];
+
+  var box = $('qOptions'), letters = ['A', 'B', 'C', 'D'];
+  box.innerHTML = '';
+  item.order.forEach(function(orig, pos){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(state.picks[state.idx] === orig));
+    b.innerHTML = '<span class="letter">' + letters[pos] + '</span><span></span>';
+    b.lastChild.textContent = item.o[lang][orig];
+    b.addEventListener('click', function(){ pick(orig); });
+    box.appendChild(b);
+  });
+
+  Array.prototype.forEach.call($('palette').children, function(b, i){
+    b.className = (state.picks[i] !== null ? 'answered' : '') + (i === state.idx ? ' current' : '');
+  });
+  $('prevBtn').disabled = state.idx === 0;
+  $('nextBtn').textContent = state.idx === total - 1 ? t('btnSubmit') : t('btnNext');
+}
+
+function pick(orig){
+  state.picks[state.idx] = orig;   // no right/wrong shown; the answer can still be changed
+  renderQuestion();
+}
+
+$('prevBtn').addEventListener('click', function(){ if (state.idx > 0){ state.idx--; renderQuestion(); } });
+$('nextBtn').addEventListener('click', function(){
+  if (state.idx < state.pool.length - 1){ state.idx++; renderQuestion(); return; }
+  var a = answeredCount(), u = state.pool.length - a;
+  openModal({
+    title: t('submitTitle'),
+    msg: u ? t('submitMsgLeft', { u: u }) : t('submitMsg', { a: a }),
+    ok: t('submitOk'), cancel: t('keepGoing'), onOk: finishExam
+  });
+});
+
+$('abortBtn').addEventListener('click', function(){
+  openModal({
+    title: t('abortTitle'), msg: t('abortMsg'), ok: t('abortOk'), cancel: t('keepGoing'), danger: true,
+    onOk: function(){
+      clearInterval(timerInterval);
+      sync('ABORTED');
+      state = null;
+      $('screenQuiz').hidden = true;
+      $('screenSetup').hidden = false;
+      $('homeLink').hidden = false;
+      validateSetup();
+    }
+  });
+});
+
+function scoreOf(s){
+  var correct = 0;
+  s.pool.forEach(function(q, i){ if (s.picks[i] === q.a) correct++; });
+  return correct;
+}
+
+function finishExam(){
+  if (!state || state.finished) return;
+  clearInterval(timerInterval);
+  state.finished = true;
+  state.correct = scoreOf(state);
+  state.marks = state.correct * MARKS_PER_QUESTION;
+  state.percent = Math.round(state.marks / TOTAL_MARKS * 100);
+  state.passed = state.percent >= PASS_PERCENT;
+  state.finishedAt = new Date().toISOString();
+  sync(state.passed ? 'PASS' : 'FAIL');
+  try {
+    var keep = { cls: state.cls, name: state.name, phone: state.phone, code: state.code, diocese: state.diocese,
+      correct: state.correct, marks: state.marks, percent: state.percent, passed: state.passed,
+      secondsUsed: state.secondsUsed, finishedAt: state.finishedAt, finished: true };
+    localStorage.setItem(doneKey(state.cls, state.phone), JSON.stringify(keep));
+  } catch (e) {}
+  showResult();
+}
+
+function formatDuration(sec){
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return lang === 'ml' ? (m ? m + ' മിനിറ്റ് ' : '') + s + ' സെക്കൻഡ്' : (m ? m + 'm ' : '') + s + 's';
+}
+function dateText(iso){ return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+
+function showResult(){
+  $('screenSetup').hidden = true;
+  $('screenQuiz').hidden = true;
+  $('screenResult').hidden = false;
+  $('homeLink').hidden = false;
+  renderResult();
+  prepareImage();
+  window.scrollTo(0, 0);
+}
+
+function renderResult(){
+  var s = state;
+  $('resHead').textContent = t('resHead', { c: CLASS_ROMAN[s.cls] });
+  $('resName').textContent = s.name;
+  $('resPhone').textContent = s.phone;
+  $('resCode').textContent = s.code;
+  $('resDiocese').textContent = s.diocese;
+  $('resTime').textContent = formatDuration(s.secondsUsed);
+  $('resDate').textContent = dateText(s.finishedAt);
+  $('scoreNum').textContent = t('outOf', { m: s.marks });
+  $('scoreSub').textContent = t('correctOf', { k: s.correct, p: s.percent });
+  $('verdict').textContent = s.passed ? t('pass') : t('fail');
+  $('verdict').className = 'verdict ' + (s.passed ? 'pass' : 'fail');
+}
+
+// ---- Saving to this browser and the Google Sheet (same format the admin portal reads) ----
+function sync(status){
+  var now = new Date(), s = state;
+  var done = status === 'PASS' || status === 'FAIL';
+  var correct = done ? scoreOf(s) : 0;
+  var marks = correct * MARKS_PER_QUESTION;
+  var attempt = {
+    id: s.id,
+    timestamp: now.toISOString(),
+    dateStr: now.toLocaleDateString('en-GB'),
+    timeStr: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    className: 'Class ' + s.cls + ' Retest',
+    examType: 'RETEST',
+    studentName: s.name,
+    rollNumber: '',
+    studentPhone: s.phone,
+    schoolCode: s.code,
+    diocese: s.diocese,
+    score: marks,                       // marks out of 75 (shown as "score / total" in the admin portal)
+    totalQuestions: TOTAL_MARKS,
+    correctAnswers: correct,
+    questionCount: NUM_QUESTIONS,
+    marksPerQuestion: MARKS_PER_QUESTION,
+    percentage: done ? Math.round(marks / TOTAL_MARKS * 100) : 0,
+    status: status,
+    timeTakenSeconds: s.secondsUsed,
+    durationStr: status === 'IN PROGRESS' ? 'In Progress' : formatDuration(s.secondsUsed) + (status === 'ABORTED' ? ' (Aborted)' : ''),
+    startedAt: s.startedAt
+  };
+  try {
+    var list = JSON.parse(localStorage.getItem('ss_exam_attempts') || '[]');
+    var i = list.findIndex(function(a){ return a.id === attempt.id; });
+    if (i >= 0) list[i] = Object.assign({}, list[i], attempt); else list.unshift(attempt);
+    localStorage.setItem('ss_exam_attempts', JSON.stringify(list.slice(0, 1000)));
+  } catch (e) {}
+  var url = window.SS_CLOUD_ENDPOINT || localStorage.getItem('ss_cloud_endpoint');
+  if (url && /^https?:/.test(url.trim())){
+    fetch(url.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(attempt), mode: 'no-cors', keepalive: true }).catch(function(e){ console.warn('Cloud sync error', e); });
+  }
+}
+
+// ---- Result image + WhatsApp share ----
+function shareText(){
+  var s = state;
+  return '*M.G.O.S.C Sunday School · OSSAE*\n' +
+    '*Annual Retest Exam — Class ' + CLASS_ROMAN[s.cls] + '*\n\n' +
+    'Student: ' + s.name + '\n' +
+    'Phone: ' + s.phone + '\n' +
+    'Sunday School Code: ' + s.code + '\n' +
+    'Diocese: ' + s.diocese + '\n' +
+    'Marks: *' + s.marks + ' / ' + TOTAL_MARKS + '* (' + s.percent + '%)\n' +
+    'Correct: ' + s.correct + ' of ' + NUM_QUESTIONS + '\n' +
+    'Result: *' + (s.passed ? 'PASS' : 'FAIL') + '*\n' +
+    'Date: ' + dateText(s.finishedAt);
+}
+
+function wrapLines(ctx, text, maxW){
+  var words = String(text).split(' '), lines = [], line = '';
+  words.forEach(function(w){
+    var test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function buildImage(){
+  var s = state, W = 1080, H = 1350;
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var ctx = c.getContext('2d');
+  var SANS = "'Source Sans 3', 'Noto Sans Malayalam', Arial, sans-serif";
+  var SERIF = "'Cormorant Garamond', Georgia, serif";
+
+  ctx.fillStyle = '#faf6ec'; ctx.fillRect(0, 0, W, H);
+  var g = ctx.createLinearGradient(0, 0, W, 0);
+  g.addColorStop(0, '#235482'); g.addColorStop(.5, '#a97a26'); g.addColorStop(1, '#235482');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 18);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a97a26'; ctx.font = '700 30px ' + SANS;
+  ctx.fillText('M.G.O.S.C SUNDAY SCHOOL · OSSAE', W / 2, 100);
+  ctx.fillStyle = '#2a1e14'; ctx.font = '700 72px ' + SERIF;
+  ctx.fillText('Annual Retest Exam', W / 2, 185);
+  ctx.fillStyle = '#7a6c58'; ctx.font = '600 38px ' + SANS;
+  ctx.fillText('Class ' + CLASS_ROMAN[s.cls] + ' · Result', W / 2, 242);
+
+  // Details card
+  var cx = 90, cy = 290, cw = W - 180, ch = 430;
+  ctx.fillStyle = '#ffffff'; roundRect(ctx, cx, cy, cw, ch, 28); ctx.fill();
+  ctx.strokeStyle = '#e4d8bf'; ctx.lineWidth = 3; ctx.stroke();
+  var rows = [['Student', s.name], ['Phone', s.phone], ['School Code', s.code], ['Diocese', s.diocese],
+    ['Time Taken', (Math.floor(s.secondsUsed / 60) ? Math.floor(s.secondsUsed / 60) + 'm ' : '') + (s.secondsUsed % 60) + 's'],
+    ['Date', dateText(s.finishedAt)]];
+  var y = cy + 70;
+  rows.forEach(function(r){
+    ctx.textAlign = 'left'; ctx.fillStyle = '#7a6c58'; ctx.font = '600 32px ' + SANS;
+    ctx.fillText(r[0], cx + 40, y);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#2a1e14'; ctx.font = '700 32px ' + SANS;
+    var val = String(r[1]);
+    while (ctx.measureText(val).width > cw - 330 && val.length > 4) val = val.slice(0, -2) + '…';
+    ctx.fillText(val, cx + cw - 40, y);
+    y += 64;
+  });
+
+  // Marks
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#235482'; ctx.font = '700 170px ' + SERIF;
+  ctx.fillText(s.marks + ' / ' + TOTAL_MARKS, W / 2, 900);
+  ctx.fillStyle = '#7a6c58'; ctx.font = '700 40px ' + SANS;
+  ctx.fillText(s.correct + ' of ' + NUM_QUESTIONS + ' correct · ' + s.percent + '%', W / 2, 1000);
+
+  // Verdict pill
+  var label = s.passed ? 'PASS' : 'FAIL';
+  ctx.font = '700 52px ' + SANS;
+  var pw = ctx.measureText(label).width + 120;
+  ctx.fillStyle = s.passed ? '#e7f2ea' : '#f8e9e7';
+  roundRect(ctx, (W - pw) / 2, 1040, pw, 96, 48); ctx.fill();
+  ctx.fillStyle = s.passed ? '#3f7d53' : '#b23a32';
+  ctx.fillText(label, W / 2, 1106);
+
+  ctx.fillStyle = '#7a6c58'; ctx.font = '600 28px ' + SANS;
+  ctx.fillText('25 questions · 3 marks each · Total 75', W / 2, 1230);
+  ctx.fillStyle = '#a97a26'; ctx.font = '700 28px ' + SANS;
+  ctx.fillText('Generated ' + new Date(s.finishedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }), W / 2, 1285);
+  return c;
+}
+
+function imageBlob(){
+  var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  return ready.then(function(){
+    return new Promise(function(resolve){ buildImage().toBlob(resolve, 'image/png'); });
+  });
+}
+function fileName(){ return 'Retest_Class' + state.cls + '_' + state.name.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 30) + '.png'; }
+
+function downloadBlob(blob){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = fileName();
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+// The image is made as soon as the result appears, so the buttons can share it straight from the tap
+// (browsers block share sheets and new windows that open later).
+var resultBlob = null;
+function prepareImage(){
+  resultBlob = null;
+  imageBlob().then(function(b){ resultBlob = b; }).catch(function(){});
+}
+function resultFile(){
+  return resultBlob && typeof File === 'function' ? new File([resultBlob], fileName(), { type: 'image/png' }) : null;
+}
+function isPhone(){ return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); }
+
+$('waBtn').addEventListener('click', function(){
+  var file = resultFile();
+  // Phones: share the result image with the text through the share sheet, where WhatsApp is listed.
+  if (file && isPhone() && navigator.canShare && navigator.canShare({ files: [file] })){
+    navigator.share({ files: [file], text: shareText(), title: 'Annual Retest Result' })
+      .catch(function(e){ if (!e || e.name !== 'AbortError') openWhatsAppText(); });
+    return;
+  }
+  // Computers / older phones: open WhatsApp with the result text and save the image to attach.
+  openWhatsAppText();
+  if (resultBlob) downloadBlob(resultBlob);
+});
+
+function openWhatsAppText(){
+  $('shareMsg').textContent = t('sharedText');
+  var url = 'https://wa.me/?text=' + encodeURIComponent(shareText());
+  var w = window.open(url, '_blank');
+  if (w) w.opener = null; else location.href = url;
+}
+
+$('downloadBtn').addEventListener('click', function(){
+  if (resultBlob){ downloadBlob(resultBlob); $('shareMsg').textContent = t('saved'); return; }
+  imageBlob().then(function(blob){ if (blob){ resultBlob = blob; downloadBlob(blob); $('shareMsg').textContent = t('saved'); } });
+});
+
+// Warn before leaving during the exam
+window.addEventListener('beforeunload', function(e){
+  if (!$('screenQuiz').hidden){ e.preventDefault(); e.returnValue = ''; }
+});
+
+// ---- Start-up: ?class=5 … 9 preselects a class (handy for per-class links) ----
+applyStaticText();
+var qc = Number(new URLSearchParams(location.search).get('class'));
+if (CLASS_ROMAN[qc]) selectClass(qc);
+})();
+</script>
+</body>
+</html>

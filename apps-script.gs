@@ -1,6 +1,10 @@
 // Google Apps Script for Sunday School Exam cloud sync.
 // Paste this whole file into Extensions > Apps Script, Save, then Deploy > Manage deployments > Edit > New version.
 
+// Secret key for creating the retest invigilator PIN from the admin portal.
+// Change it to your own secret before deploying. It lives only here, never on the website.
+var ADMIN_KEY = "CHANGE-ME";
+
 var HEADERS = ["ID", "Timestamp", "Class", "Student Name", "Roll No", "Phone", "School Code", "Diocese", "Score", "Total", "Percentage", "Status", "Duration", "Data"];
 
 function getSheet_() {
@@ -54,8 +58,33 @@ function doPost(e) {
   }
 }
 
+// ---- Retest invigilator PIN (6 digits, kept in Script Properties, checked only here) ----
+function retestPin_(e) {
+  var p = e.parameter, props = PropertiesService.getScriptProperties();
+  if (p.action === "checkRetestPin") {
+    var cache = CacheService.getScriptCache();
+    var fails = Number(cache.get("rt_fails") || 0);
+    if (fails >= 60) return json_({ status: "locked" });   // too many wrong PINs: wait 10 minutes
+    var pin = props.getProperty("RETEST_PIN");
+    if (pin && String(p.pin || "") === pin) return json_({ status: "ok", pinValid: true });
+    cache.put("rt_fails", String(fails + 1), 600);
+    return json_({ status: "wrong" });
+  }
+  if (ADMIN_KEY === "CHANGE-ME" || p.key !== ADMIN_KEY) return json_({ status: "denied" });
+  if (p.action === "newRetestPin") {
+    var fresh = String(Math.floor(100000 + Math.random() * 900000));
+    props.setProperties({ RETEST_PIN: fresh, RETEST_PIN_AT: new Date().toISOString() });
+    return json_({ status: "ok", pin: fresh, createdAt: props.getProperty("RETEST_PIN_AT") });
+  }
+  if (p.action === "getRetestPin") {
+    return json_({ status: "ok", pin: props.getProperty("RETEST_PIN") || "", createdAt: props.getProperty("RETEST_PIN_AT") || "" });
+  }
+  return json_({ status: "error" });
+}
+
 // The admin portal reads all attempts from here
 function doGet(e) {
+  if (e && e.parameter && /RetestPin$/.test(e.parameter.action || "")) return retestPin_(e);
   var sheet = getSheet_();
   var last = sheet.getLastRow();
   var list = [];

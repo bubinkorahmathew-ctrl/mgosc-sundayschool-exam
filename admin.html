@@ -664,6 +664,9 @@
         <button type="button" class="btn btn-outline" onclick="openCloudModal()">
           <span>☁️</span> <span>Cloud Sync</span>
         </button>
+        <button type="button" class="btn btn-outline" onclick="openPinModal()">
+          <span>🔐</span> <span>Retest PIN</span>
+        </button>
       </div>
     </div>
   </div>
@@ -724,6 +727,14 @@
         <option value="Class 10">Class 10</option>
         <option value="Class 11">Class 11</option>
         <option value="Class 12">Class 12</option>
+        <optgroup label="Annual Retest">
+          <option value="RETEST">All Retests</option>
+          <option value="Class 5 Retest">Class 5 Retest</option>
+          <option value="Class 6 Retest">Class 6 Retest</option>
+          <option value="Class 7 Retest">Class 7 Retest</option>
+          <option value="Class 8 Retest">Class 8 Retest</option>
+          <option value="Class 9 Retest">Class 9 Retest</option>
+        </optgroup>
       </select>
     </div>
     <div class="filter-group">
@@ -861,6 +872,36 @@
   </div>
 </div>
 
+<!-- Retest Invigilator PIN Modal -->
+<div class="modal-overlay" id="pinModal" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <h3>Retest Invigilator PIN</h3>
+      <button type="button" class="modal-close" onclick="closePinModal()">&times;</button>
+    </div>
+    <p style="font-size:.85rem; color:var(--muted); margin:0 0 14px;">
+      Students fill in their details on the retest page, then the invigilator types this 6-digit PIN to start the exam.
+      The PIN is kept in your Google Apps Script, not on the website. Generating a new PIN stops the old one working.
+    </p>
+    <label for="pinAdminKey" style="display:block; font-size:.78rem; font-weight:700; text-transform:uppercase; margin-bottom:6px; color:var(--muted);">
+      Admin key (ADMIN_KEY in the Apps Script)
+    </label>
+    <input type="password" id="pinAdminKey" autocomplete="off" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-family:inherit; margin-bottom:12px;">
+    <div style="display:flex; gap:10px; margin-bottom:16px;">
+      <button type="button" class="btn btn-outline" onclick="retestPin('getRetestPin')">Show Current PIN</button>
+      <button type="button" class="btn btn-primary" onclick="retestPin('newRetestPin')">Generate New PIN</button>
+    </div>
+    <div style="text-align:center; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:16px;">
+      <div id="pinValue" style="font-size:2.4rem; font-weight:800; letter-spacing:.3em; font-variant-numeric:tabular-nums;">––––––</div>
+      <div id="pinStatus" style="font-size:.8rem; color:var(--muted); margin-top:6px;">Enter the admin key, then show or generate the PIN.</div>
+    </div>
+    <p style="font-size:.8rem; color:var(--muted); margin:14px 0 0;">
+      Retest link (share only with invigilators): <code id="retestLink"></code><br>
+      Add <code>?class=5</code> … <code>?class=9</code> to open a class directly.
+    </p>
+  </div>
+</div>
+
 <!-- Cloud Sync Setup Modal -->
 <div class="modal-overlay" id="cloudModal" role="dialog" aria-modal="true">
   <div class="modal-box" style="max-width:580px;">
@@ -895,7 +936,12 @@
         <li>Paste the URL into <b>sync-config.js</b> on the website so every student's device sends results to it, then upload the site again.</li>
         <li>If you change the script later, use <b>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</b> so the URL stays the same.</li>
       </ol>
-      <pre class="code-block">var HEADERS = ["ID", "Timestamp", "Class", "Student Name", "Roll No", "Phone", "School Code", "Diocese", "Score", "Total", "Percentage", "Status", "Duration", "Data"];
+      <pre class="code-block">
+// Secret key for creating the retest invigilator PIN from the admin portal.
+// Change it to your own secret before deploying. It lives only here, never on the website.
+var ADMIN_KEY = "CHANGE-ME";
+
+var HEADERS = ["ID", "Timestamp", "Class", "Student Name", "Roll No", "Phone", "School Code", "Diocese", "Score", "Total", "Percentage", "Status", "Duration", "Data"];
 
 function getSheet_() {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
@@ -948,8 +994,33 @@ function doPost(e) {
   }
 }
 
+// ---- Retest invigilator PIN (6 digits, kept in Script Properties, checked only here) ----
+function retestPin_(e) {
+  var p = e.parameter, props = PropertiesService.getScriptProperties();
+  if (p.action === "checkRetestPin") {
+    var cache = CacheService.getScriptCache();
+    var fails = Number(cache.get("rt_fails") || 0);
+    if (fails &gt;= 60) return json_({ status: "locked" });   // too many wrong PINs: wait 10 minutes
+    var pin = props.getProperty("RETEST_PIN");
+    if (pin &amp;&amp; String(p.pin || "") === pin) return json_({ status: "ok", pinValid: true });
+    cache.put("rt_fails", String(fails + 1), 600);
+    return json_({ status: "wrong" });
+  }
+  if (ADMIN_KEY === "CHANGE-ME" || p.key !== ADMIN_KEY) return json_({ status: "denied" });
+  if (p.action === "newRetestPin") {
+    var fresh = String(Math.floor(100000 + Math.random() * 900000));
+    props.setProperties({ RETEST_PIN: fresh, RETEST_PIN_AT: new Date().toISOString() });
+    return json_({ status: "ok", pin: fresh, createdAt: props.getProperty("RETEST_PIN_AT") });
+  }
+  if (p.action === "getRetestPin") {
+    return json_({ status: "ok", pin: props.getProperty("RETEST_PIN") || "", createdAt: props.getProperty("RETEST_PIN_AT") || "" });
+  }
+  return json_({ status: "error" });
+}
+
 // The admin portal reads all attempts from here
 function doGet(e) {
+  if (e &amp;&amp; e.parameter &amp;&amp; /RetestPin$/.test(e.parameter.action || "")) return retestPin_(e);
   var sheet = getSheet_();
   var last = sheet.getLastRow();
   var list = [];
@@ -1401,7 +1472,8 @@ function doGet(e) {
     var sortBy = document.getElementById('sortBy').value;
 
     var filtered = attemptsData.filter(function(a){
-      if (cFilter && a.className !== cFilter) return false;
+      if (cFilter === 'RETEST'){ if (a.examType !== 'RETEST') return false; }
+      else if (cFilter && a.className !== cFilter) return false;
       if (dFilterVal && a.diocese !== dFilterVal) return false;
       if (sFilter){
         var itemStatus = (a.status || '').toUpperCase();
@@ -1815,6 +1887,34 @@ function doGet(e) {
     };
     reader.readAsText(file);
     e.target.value = '';
+  };
+
+  // Retest invigilator PIN (created and stored by the Apps Script)
+  window.openPinModal = function(){
+    document.getElementById('pinAdminKey').value = sessionStorage.getItem('ss_retest_admin_key') || '';
+    document.getElementById('retestLink').textContent = location.href.replace(/admin\.html.*$/, 'retest.html');
+    document.getElementById('pinModal').classList.add('active');
+  };
+  window.closePinModal = function(){
+    document.getElementById('pinModal').classList.remove('active');
+  };
+  window.retestPin = function(action){
+    var url = getCloudUrl(), key = document.getElementById('pinAdminKey').value.trim();
+    var out = document.getElementById('pinValue'), st = document.getElementById('pinStatus');
+    if (!url){ st.textContent = 'Cloud sync is not set up, so the PIN cannot be created.'; return; }
+    if (!key){ st.textContent = 'Enter the admin key first.'; return; }
+    if (action === 'newRetestPin' && !confirm('Generate a new PIN? The old PIN will stop working immediately.')) return;
+    st.textContent = 'Contacting Google Sheet…';
+    fetch(url + '?action=' + action + '&key=' + encodeURIComponent(key) + '&_=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (res.status === 'denied'){ out.textContent = '––––––'; st.textContent = 'Wrong admin key, or ADMIN_KEY is still "CHANGE-ME" in the Apps Script.'; return; }
+        if (res.status !== 'ok'){ st.textContent = 'The Apps Script did not understand the request. Deploy the latest script as a new version.'; return; }
+        sessionStorage.setItem('ss_retest_admin_key', key);
+        out.textContent = res.pin || '––––––';
+        st.textContent = res.pin ? ('Created ' + new Date(res.createdAt).toLocaleString()) : 'No PIN yet. Click Generate New PIN.';
+      })
+      .catch(function(){ st.textContent = 'Could not reach the Apps Script. Check the internet connection and the Web App URL.'; });
   };
 
   // Cloud Sync Settings

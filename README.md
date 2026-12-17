@@ -47,6 +47,20 @@ Without a URL in `sync-config.js`, the admin portal only shows attempts taken in
 
 The **Give Feedback** button on the home page sends a message (optional name, class and 1–5 star rating) to the same Apps Script, which stores it in a **Feedback** tab of the Sheet. The admin portal lists it under **Student Feedback** (with delete and CSV export). Feedback is also kept in the sender's browser as `ss_feedback`.
 
+### Annual retest exam (`retest.html`)
+
+A separate, unlisted page for students who failed or were absent in the annual exam (Classes V–IX). It is not linked from `index.html` and asks search engines not to index it, so share the link only with invigilators. `retest.html?class=7` opens a class directly.
+
+- The student enters name, phone, Sunday School code and diocese (same code rules as the class pages), then the **invigilator enters a 6-digit PIN** to start.
+- 25 questions drawn at random from that class's bank, **3 marks each, out of 75**, 25 minutes, pass mark 50%. Settings are at the top of the script in `retest.html`.
+- Right or wrong is never shown during the exam; answers can be changed until submitting. Only the marks are shown at the end, with no answer review.
+- **Share Result on WhatsApp** shares a result image on phones (share sheet), or opens WhatsApp with the result text and saves the image on computers.
+- One submitted retest per class per phone number on the same device.
+- Questions and school codes are read from `class5.html` … `class9.html` at run time, so edit them there.
+- Attempts are saved as `Class N Retest` (with `examType: "RETEST"`), and `score` / `totalQuestions` hold marks / 75. In the admin portal, filter by **Annual Retest**.
+
+**Invigilator PIN setup:** set `ADMIN_KEY` in `apps-script.gs` to your own secret, paste the script into Apps Script and deploy a **new version**. Then in `admin.html` → **Retest PIN**, enter that key and click **Generate New PIN**. The PIN is stored and checked only by the Apps Script; generating a new one replaces the old one. After 60 wrong PINs in 10 minutes, checks are paused for 10 minutes.
+
 ## Question banks
 
 Each class page has its question bank embedded as a JavaScript array. Each entry looks like:
